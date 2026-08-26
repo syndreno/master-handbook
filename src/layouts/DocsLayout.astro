@@ -36,6 +36,7 @@ const breadcrumbs = [
   keywords={[document.category, document.subcategory ?? "", ...document.tags].filter(Boolean)}
   articleSection={document.sections.map((section) => section.name).join(" / ")}
   wordCount={document.wordCount}
+  hasSidebar={true}
   {breadcrumbs}
 >
   <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>

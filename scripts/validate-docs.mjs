@@ -42,6 +42,8 @@ const routes = new Map();
 const sectionRoutes = new Map();
 
 function slugify(value) {
+  if (value.normalize("NFKD").trim().toLowerCase() === "c++") return "cpp";
+
   return value
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")

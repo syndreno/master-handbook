@@ -36,7 +36,9 @@ import { Search, X } from "@lucide/astro";
       requestAnimationFrame(() => input.focus());
     };
     const close = () => dialog.close();
-    document.querySelectorAll("[data-search-open]").forEach((button) => button.addEventListener("click", open));
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("[data-search-open]")) open();
+    });
     document.querySelectorAll("[data-search-close]").forEach((button) => button.addEventListener("click", close));
     dialog.addEventListener("click", (event) => { if (event.target === dialog) close(); });
     document.addEventListener("keydown", (event) => {

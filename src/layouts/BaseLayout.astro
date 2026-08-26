@@ -14,6 +14,7 @@ interface Props {
   articleSection?: string;
   wordCount?: number;
   breadcrumbs?: Array<{ name: string; path: string }>;
+  hasSidebar?: boolean;
 }
 const {
   title = siteConfig.title,
@@ -24,7 +25,8 @@ const {
   keywords = [],
   articleSection,
   wordCount,
-  breadcrumbs = []
+  breadcrumbs = [],
+  hasSidebar = false
 } = Astro.props;
 const brandedTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.shortTitle}`;
 const pageTitle = brandedTitle.length <= 65 ? brandedTitle : title;
@@ -189,7 +191,7 @@ const structuredData = JSON.stringify({
     </script>
   </head>
   <body>
-    <Header />
+    <Header {hasSidebar} />
     <slot />
     <Footer />
     <script>
